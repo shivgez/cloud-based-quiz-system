@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Main App Container -->
+    <div id="app-container">
+
+        <!-- Login Page -->
+        <div id="login-page" class="page active">
+            <div class="card">
+                <h1 class="title">Cloud Quiz App</h1>
+                <p class="subtitle">Please log in to continue</p>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" placeholder="admin or user" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="admin or user" required>
+                    </div>
+                    <p id="login-error" class="error-message"></p>
+                    <button type="submit" class="btn primary-btn">Login</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="admin-dashboard" class="page">
+            <header>
+                <h2>Admin Dashboard</h2>
+                <button id="admin-logout-btn" class="btn secondary-btn">Logout</button>
+            </header>
+            <main>
+                <div class="card">
+                    <h3>Create New Quiz</h3>
+                    <form id="create-quiz-form">
+                        <div class="input-group">
+                            <label for="quiz-title">Quiz Title</label>
+                            <input type="text" id="quiz-title" required>
+                        </div>
+                        <div id="questions-container">
+                            <!-- Questions will be added here dynamically -->
+                        </div>
+                        <div class="button-group">
+                            <button type="button" id="add-question-btn" class="btn secondary-btn">Add Question</button>
+                            <button type="submit" class="btn primary-btn">Save Quiz</button>
+                        </div>
+                    </form>
+                </div>
+            </main>
+        </div>
+
+        <!-- User Dashboard -->
+        <div id="user-dashboard" class="page">
+            <header>
+                <h2 id="welcome-message">Welcome, User!</h2>
+                <button id="user-logout-btn" class="btn secondary-btn">Logout</button>
+            </header>
+            <main>
+                 <div class="tabs">
+                    <button class="tab-link active" data-tab="quizzes">Available Quizzes</button>
+                    <button class="tab-link" data-tab="history">My History</button>
+                </div>
+                <div id="quizzes-tab" class="tab-content active">
+                    <!-- Available quizzes will be listed here -->
+                </div>
+                <div id="history-tab" class="tab-content">
+                    <!-- User's quiz history will be shown here -->
+                </div>
+            </main>
+        </div>
+        
+        <!-- Quiz Page -->
+        <div id="quiz-page" class="page">
+             <div class="card quiz-card">
+                <div id="quiz-header">
+                    <h2 id="current-quiz-title">Quiz Title</h2>
+                    <p id="question-counter">Question 1 of 10</p>
+                </div>
+                <div id="question-area">
+                    <p id="question-text">This is a sample question?</p>
+                </div>
+                <div id="options-area" class="options-grid">
+                    <!-- Options will be populated here -->
+                </div>
+                <div id="quiz-footer">
+                     <p id="feedback-message"></p>
+                    <button id="next-question-btn" class="btn primary-btn">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Score Page -->
+        <div id="score-page" class="page">
+            <div class="card">
+                <h1 class="title">Quiz Completed!</h1>
+                <p class="subtitle" id="score-text">Your score is: 8 / 10</p>
+                <div id="final-score-details"></div>
+                <button id="back-to-dashboard-btn" class="btn primary-btn">Back to Dashboard</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
+
